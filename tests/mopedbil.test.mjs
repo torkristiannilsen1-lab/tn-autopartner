@@ -8,7 +8,7 @@ const valid = {
   name: 'Kari Nordmann',
   email: 'kunde@example.com',
   phone: '+47 979 00 024',
-  summary: 'BESTILLINGSFORESPØRSEL\nLigier JS60 Ultimate Sport\nVeiledende total: 299.999 kr',
+  summary: 'BESTILLINGSGRUNNLAG – BARE MOPEDBIL\n\nVALGT BIL\nLigier JS60 Ultimate Sport\n\nUTSTYR\nVinterhjul\nStereo med basskasse',
   website: '',
 };
 
@@ -55,7 +55,7 @@ test('validator rejects wrong types, header injection, invalid contact fields an
   }
 });
 
-test('accepted request has fixed recipient, replyTo, stable reference and explicit non-binding summary', async () => {
+test('accepted request has fixed recipient, replyTo, stable reference and clean forwardable order text', async () => {
   const { handlers, calls } = setup();
   const response = await handlers.POST(request({ ...valid, to: 'attacker@example.com', subject: 'Injected subject' }));
   assert.equal(response.status, 200);
@@ -65,10 +65,16 @@ test('accepted request has fixed recipient, replyTo, stable reference and explic
   assert.equal(calls.length, 1);
   assert.deepEqual(calls[0][1].to, ['post@tnautopartner.no']);
   assert.equal(calls[0][1].replyTo, valid.email);
-  assert.equal(calls[0][1].subject, `Bestillingsforespørsel – Bare Mopedbil [${valid.requestId}]`);
-  assert.match(calls[0][1].text, /uforpliktende/);
-  assert.match(calls[0][1].text, /pris og levering må bekreftes/);
-  assert.ok(calls[0][1].text.includes(valid.summary));
+  assert.equal(calls[0][1].subject, `Bestillingsgrunnlag – Bare Mopedbil [${valid.requestId}]`);
+  assert.equal(calls[0][1].text, [
+    `Referanse: ${valid.requestId}`,
+    `Navn: ${valid.name}`,
+    `E-post: ${valid.email}`,
+    `Telefon: ${valid.phone}`,
+    '',
+    valid.summary,
+  ].join('\n'));
+  assert.doesNotMatch(calls[0][1].text, /pris|total|må bekreftes|kjøpsavtale/i);
   assert.deepEqual(calls[0][2], { idempotencyKey: `bare-mopedbil/${valid.requestId}` });
 });
 
