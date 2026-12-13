@@ -26,8 +26,7 @@ export function BareMopedbilPromo({ priority = false }: { priority?: boolean }) 
           <p className="mt-6 text-lg leading-relaxed text-muted">Utforsk JS50 og nye JS60 hos Bare Mopedbil. Se modellene, velg farge og utstyr, og send oss en uforpliktende bestillingsforespørsel.</p>
           <p className="mt-4 leading-relaxed text-muted">Vi kontakter deg for å gå gjennom valgene dine og avtale veien videre. Du møter oss i Moss og Sarpsborg.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button href={BARE_MOPEDBIL_URL} size="lg">Se Bare Mopedbil</Button>
-            <Button href={`${BARE_MOPEDBIL_URL}/bestill/`} variant="outline" size="lg">Velg modell og utstyr</Button>
+            <Button href={`${BARE_MOPEDBIL_URL}/bestill/`} size="lg">Velg bil og utstyr</Button>
           </div>
         </div>
       </div>
