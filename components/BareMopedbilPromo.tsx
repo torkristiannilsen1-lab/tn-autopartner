@@ -14,6 +14,7 @@ export function BareMopedbilPromo({ priority = false }: { priority?: boolean }) 
             alt="To sorte Ligier JS60 i et showroom med TN Autopartner-logo"
             width={1024}
             height={1280}
+            unoptimized
             sizes="(min-width: 1024px) 560px, 100vw"
             priority={priority}
             className="h-auto w-full"
