@@ -1,17 +1,15 @@
-import { ArrowDown, ArrowRight, Check, Phone } from "lucide-react";
-import { Button } from "@/components/Button";
+import { ArrowDown } from "lucide-react";
 import { Card } from "@/components/Card";
 import { ContactSection } from "@/components/ContactSection";
 import { FadeIn } from "@/components/FadeIn";
 import { PageHeader } from "@/components/PageHeader";
-import { MopedbilPoster } from "@/components/MopedbilPoster";
+import { BareMopedbilPromo } from "@/components/BareMopedbilPromo";
 import { SectionTitle } from "@/components/SectionTitle";
-import { CONTACT } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata(
   "Mopedbil fra Ligier",
-  "Sort, elektrisk Ligier JS60 Ultimate er bestilt som demobil hos TN Autopartner i Sarpsborg. Levering tidligst 2027. Meld interesse for visning og prøvekjøring.",
+  "Se Ligier JS50 og JS60 hos Bare Mopedbil. Velg modell, farge og utstyr og send en uforpliktende bestillingsforespørsel. Salgsstart 1. januar 2027.",
   "/mopedbil",
 );
 
@@ -24,23 +22,23 @@ const steps = [
   {
     number: "02",
     title: "Få oversikt over bilene",
-    text: "Ta kontakt for informasjon om bilene vi har bestilt. Vi bekrefter modell, utstyr, pris og levering før en eventuell bestilling.",
+    text: "Se modeller, farger og utstyr på Bare Mopedbil. Send en uforpliktende forespørsel, så bekrefter vi pris og levering i tilbudet.",
   },
   {
     number: "03",
     title: "Avtal et besøk",
-    text: "Når bilene er på plass, avtaler vi visning og eventuell prøvekjøring. Du finner oss på Borgenhaugen i Sarpsborg.",
+    text: "Ta kontakt for å avtale visning og eventuell prøvekjøring. Vi hjelper deg i Moss og Sarpsborg.",
   },
 ];
 
 const questions = [
   {
-    title: "Har dere mopedbiler på lager nå?",
-    answer: "Vi har bestilt en sort, elektrisk Ligier JS60 Ultimate som demobil, med levering tidligst i 2027. Den er ennå ikke på plass. Meld interesse, så tar vi kontakt når vi kan avtale visning og prøvekjøring.",
+    title: "Når starter salget?",
+    answer: "Salgsstart er 1. januar 2027. Du kan allerede se modellene og sende en uforpliktende bestillingsforespørsel på Bare Mopedbil. Levering avtales i tilbudet.",
   },
   {
     title: "Hvilke merker og modeller tilbyr dere?",
-    answer: "Vår bestilte demobil er en elektrisk Ligier JS60 Ultimate i sort, med klimaanlegg, servostyring, oppvarmet førersete og vinterpakke.",
+    answer: "Hos Bare Mopedbil finner du Ligier JS50 og JS60. Bestillingssiden viser modellvarianter, farger og utstyr du kan velge mellom.",
   },
   {
     title: "Kan jeg avtale visning eller prøvekjøring?",
@@ -53,43 +51,10 @@ export default function MopedbilPage() {
     <>
       <PageHeader
         title="Mopedbil fra Ligier"
-        subtitle="Vår sorte, elektriske JS60 Ultimate er bestilt som demobil. Levering tidligst i 2027."
+        subtitle="Se modeller og sett sammen bilen din hos Bare Mopedbil. Salgsstart 1. januar 2027."
       />
 
-      <section className="section-padding" aria-labelledby="ligier-heading">
-        <div className="container-main">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <MopedbilPoster priority />
-
-            <div>
-              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm text-white">
-                <Check size={16} className="text-primary" aria-hidden="true" />
-                Sort, elektrisk demobil bestilt
-              </p>
-              <h2 id="ligier-heading" className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                Ligier JS60 Ultimate.<br />Vår nye demobil.
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-muted">
-                Elektrisk drivlinje, sort farge og komfortutstyr vi gleder oss
-                til å vise frem. Nå har vi bestilt demobilen til vår Ligier-satsing.
-              </p>
-              <p className="mt-4 leading-relaxed text-muted">
-                Bilen er bestilt med klimaanlegg, servostyring, oppvarmet førersete
-                og vinterpakke. Levering er tidligst i 2027. Meld interesse,
-                så tar vi kontakt når den er klar for visning eller prøvekjøring.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Button href="/mopedbil/ligier-js60-ultimate" size="lg">
-                  Se vår JS60 Ultimate <ArrowRight size={18} aria-hidden="true" />
-                </Button>
-                <Button href={CONTACT.phoneHref} variant="outline" size="lg">
-                  <Phone size={18} aria-hidden="true" /> Ring oss
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <BareMopedbilPromo priority />
 
       <section className="section-padding border-y border-white/10 bg-secondary/30" aria-labelledby="start-heading">
         <div className="container-main">
@@ -140,7 +105,7 @@ export default function MopedbilPage() {
 
       <ContactSection
         title="La oss snakke mopedbil"
-        subtitle="Spør oss om Ligier, bilene som er bestilt eller muligheten for et besøk."
+        subtitle="Spør oss om Ligier, valg av modell og utstyr, eller avtal et besøk."
         initialMessage="Hei! Jeg er interessert i en mopedbil fra Ligier og ønsker mer informasjon."
       />
     </>

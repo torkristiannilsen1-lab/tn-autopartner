@@ -1,4 +1,5 @@
 import { AboutPreview } from "@/components/AboutPreview";
+import { BareMopedbilPromo } from "@/components/BareMopedbilPromo";
 import { ContactSection } from "@/components/ContactSection";
 import { FeaturedCars } from "@/components/FeaturedCars";
 import { Finance } from "@/components/Finance";
@@ -13,6 +14,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <BareMopedbilPromo />
       <Services />
       <FeaturedCars />
       <Finance />
